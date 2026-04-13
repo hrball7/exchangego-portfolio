@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Itinerary Mapper — Exchango</title>
+  <meta name="description" content="CS3240 Integrated Design Project — Collaborative Itinerary Mapper, a service within the ExchangeGo super app. Designed by Helaina-Rose Ball." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       SIDEBAR
+       ============================================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__logo">exchango</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="#hero" class="sidebar__link active" data-section="hero">
+        <span class="sidebar__link-label">Collaborative Itinerary Mapper</span>
+      </a>
+
+      <div class="sidebar__group-label">Service Specific Details</div>
+      <a href="#problem" class="sidebar__link" data-section="problem">
+        <span class="sidebar__num">1</span>
+        <span class="sidebar__link-label">Problem Definition</span>
+      </a>
+      <a href="#research" class="sidebar__link" data-section="research">
+        <span class="sidebar__num">2</span>
+        <span class="sidebar__link-label">User Needs & Research</span>
+      </a>
+      <a href="#wireframes" class="sidebar__link" data-section="wireframes">
+        <span class="sidebar__num">3</span>
+        <span class="sidebar__link-label">User Flows & Wireframes</span>
+      </a>
+      <a href="#rationale" class="sidebar__link" data-section="rationale">
+        <span class="sidebar__num">4</span>
+        <span class="sidebar__link-label">Design Rationale</span>
+      </a>
+
+      <div class="sidebar__group-label">Service Integration</div>
+      <a href="#integration" class="sidebar__link" data-section="integration">
+        <span class="sidebar__num">5</span>
+        <span class="sidebar__link-label">Cross-Service Journeys</span>
+      </a>
+      <a href="#entryexit" class="sidebar__link" data-section="entryexit">
+        <span class="sidebar__num">6</span>
+        <span class="sidebar__link-label">Entry & Exit Points</span>
+      </a>
+      <a href="#conflicts" class="sidebar__link" data-section="conflicts">
+        <span class="sidebar__num">7</span>
+        <span class="sidebar__link-label">Conflicts & Resolutions</span>
+      </a>
+
+      <div class="sidebar__group-label">Prototype & Reflection</div>
+      <a href="#prototype" class="sidebar__link" data-section="prototype">
+        <span class="sidebar__num">8</span>
+        <span class="sidebar__link-label">Hi-Fi Prototype</span>
+      </a>
+      <a href="#reflection" class="sidebar__link" data-section="reflection">
+        <span class="sidebar__num">9</span>
+        <span class="sidebar__link-label">Reflection</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Mobile top bar -->
+  <header class="topbar" id="topbar">
+    <span class="topbar__logo">exchango</span>
+    <button class="topbar__toggle" id="mobileToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer__group">Service Specific Details</div>
+    <a href="#problem"     class="mobile-drawer__link" onclick="closeMobileNav()"><span>1</span> Problem Definition</a>
+    <a href="#research"    class="mobile-drawer__link" onclick="closeMobileNav()"><span>2</span> User Needs & Research</a>
+    <a href="#wireframes"  class="mobile-drawer__link" onclick="closeMobileNav()"><span>3</span> User Flows & Wireframes</a>
+    <a href="#rationale"   class="mobile-drawer__link" onclick="closeMobileNav()"><span>4</span> Design Rationale</a>
+    <div class="mobile-drawer__group">Service Integration</div>
+    <a href="#integration" class="mobile-drawer__link" onclick="closeMobileNav()"><span>5</span> Cross-Service Journeys</a>
+    <a href="#entryexit"   class="mobile-drawer__link" onclick="closeMobileNav()"><span>6</span> Entry & Exit Points</a>
+    <a href="#conflicts"   class="mobile-drawer__link" onclick="closeMobileNav()"><span>7</span> Conflicts & Resolutions</a>
+    <div class="mobile-drawer__group">Prototype & Reflection</div>
+    <a href="#prototype"   class="mobile-drawer__link" onclick="closeMobileNav()"><span>8</span> Hi-Fi Prototype</a>
+    <a href="#reflection"  class="mobile-drawer__link" onclick="closeMobileNav()"><span>9</span> Reflection</a>
+  </div>
+
+  <!-- =============================================
+       MAIN CONTENT
+       ============================================= -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal">exchango</p>
+        <h1 class="hero__title reveal">
+          Collaborative<br /><em>Itinerary Mapper</em>
+        </h1>
+        <p class="hero__sub reveal">
+          A space for exchange student groups to discover destinations, pin locations,
+          and build day-by-day trip itineraries together in real time.
+        </p>
+        <p class="hero__byline reveal">
+          Helaina-Rose Ball — CS3240 Integrated Design Project
+        </p>
+        <div class="meta-strip meta-strip--dark reveal">
+          <div class="meta-strip__item">
+            <span class="meta-strip__label">Service</span>
+            <span class="meta-strip__value">Collaborative Itinerary Mapper</span>
+          </div>
+          <div class="meta-strip__item">
+            <span class="meta-strip__label">Project</span>
+            <span class="meta-strip__value">ExchangeGo Super App</span>
+          </div>
+          <div class="meta-strip__item">
+            <span class="meta-strip__label">Course</span>
+            <span class="meta-strip__value">CS3240 Integrated Design</span>
+          </div>
+          <div class="meta-strip__item">
+            <span class="meta-strip__label">Designer</span>
+            <span class="meta-strip__value">Helaina-Rose Ball</span>
+          </div>
+          <div class="meta-strip__item">
+            <span class="meta-strip__label">Tool</span>
+            <span class="meta-strip__value">Figma</span>
+          </div>
+        </div>
+        <div class="hero__scroll reveal">
+          <span>Scroll to explore</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PART A: SERVICE SPECIFIC DETAILS
+         ═══════════════════════════════════════ -->
+    <div class="part-divider">
+      <div class="part-divider__inner">
+        <span class="part-divider__label">Part A — Service Specific Details</span>
+      </div>
+    </div>
+
+    <!-- 1 · PROBLEM DEFINITION -->
+    <section class="section" id="problem">
+      <div class="section__inner">
+        <div class="section__num reveal">1</div>
+        <h2 class="section__heading reveal">Problem Definition</h2>
+
+        <!-- ✏️ EDIT: update to reflect your actual problem framing -->
+        <p class="body-text reveal">
+          Exchange students frequently travel in groups for weekend trips, regional adventures, and
+          semester-long explorations. But the tools available for planning trip itineraries are often built
+          for individuals, not groups. The result is fragmented coordination spread across
+          WhatsApp threads, shared Google docs, and scattered Notes.
+        </p>
+
+        <div class="cards-row">
+          <div class="info-card reveal">
+            <p class="info-card__label">Target Users</p>
+            <!-- ✏️ EDIT -->
+            <p class="info-card__text">University exchange students aged 18–26, travelling with new friends in groups of ~3–30, across unfamiliar destinations.</p>
+          </div>
+          <div class="info-card reveal">
+            <p class="info-card__label">Core Problem</p>
+            <!-- ✏️ EDIT -->
+            <p class="info-card__text">No unified, visually diverse tool for student groups to collaboratively discover, pin, and organise trip plans. People have different planning styles, so this leads to miscommunication, duplicated effort, and missed coordination.</p>
+          </div>
+          <div class="info-card reveal">
+            <p class="info-card__label">Design Opportunity</p>
+            <!-- ✏️ EDIT -->
+            <p class="info-card__text">A map-first, real-time collaborative planning space where group members can contribute in varied ways, reducing friction and making shared planning feel social rather than logistical.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading reveal">Key Pain Points</h3>
+        <!-- ✏️ EDIT: update these to match your research findings -->
+        <div class="pain-grid">
+          <div class="pain-card reveal">
+            <span class="pain-card__icon">📍</span>
+            <p class="pain-card__title">No Shared Map</p>
+            <p class="pain-card__text">Groups exchange screenshots and links rather than having a single live map everyone can add to.</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="pain-card__icon">📅</span>
+            <p class="pain-card__title">No Day Planner</p>
+            <p class="pain-card__text">Itineraries live in individual notes or docs - not easily mobile-accessible, not real-time, not connected to the map.</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="pain-card__icon">👥</span>
+            <p class="pain-card__title">Unequal Contribution</p>
+            <p class="pain-card__text">One person ends up doing all the planning. Others can't easily add or suggest without losing context.</p>
+          </div>
+          <div class="pain-card reveal">
+            <span class="pain-card__icon">🔗</span>
+            <p class="pain-card__title">Tool Fragmentation</p>
+            <p class="pain-card__text">Planning, budgeting, and communication all happen in separate apps with no connection between them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · USER NEEDS & RESEARCH -->
+    <section class="section section--alt" id="research">
+      <div class="section__inner">
+        <div class="section__num reveal">2</div>
+        <h2 class="section__heading reveal">User Needs & Research</h2>
+
+        <!-- ✏️ EDIT: research description -->
+        <p class="body-text reveal">
+          Before designing, I investigated how exchange students currently plan group trips, such as
+          what tools they rely on, where those tools break down, and what a better experience
+          would look like. The research directly shaped the feature scope and interaction decisions.
+        </p>
+
+        <div class="embed-wrap reveal">
+          <div class="embed-bar">
+            <span class="embed-dot r"></span>
+            <span class="embed-dot y"></span>
+            <span class="embed-dot g"></span>
+            <span class="embed-bar__label">User Research Documentation</span>
+          </div>
+          <!--
+            If the doc appears blank: File → Share → Publish to web in Google Docs,
+            then replace the iframe src with the published embed URL.
+          -->
+          <iframe
+            class="embed-iframe embed-iframe--doc"
+            src="https://docs.google.com/document/d/1UxJl8z_XjRgE9ns8yZv6kt_iogSnRpcfO_eNCyS33ac/preview"
+            title="User Research Document"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <a class="cta-link" href="https://docs.google.com/document/d/1UxJl8z_XjRgE9ns8yZv6kt_iogSnRpcfO_eNCyS33ac/edit?usp=sharing" target="_blank" rel="noopener">
+          Open full research document
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <!-- ✏️ EDIT: user needs summary — add/change as needed -->
+        <h3 class="sub-heading reveal" style="margin-top:2.5rem">Key User Needs Identified</h3>
+        <div class="needs-list">
+          <div class="need-item reveal">
+            <span class="need-item__num">N1</span>
+            <div>
+              <p class="need-item__title">Shared visibility</p>
+              <p class="need-item__text">All group members need to see the same plan in the same place. No one should be out of the loop.</p>
+            </div>
+          </div>
+          <div class="need-item reveal">
+            <span class="need-item__num">N2</span>
+            <div>
+              <p class="need-item__title">Low-friction contribution</p>
+              <p class="need-item__text">Any member should be able to add, rank, or explore pins in various formats to support differences in contribution preference.</p>
+            </div>
+          </div>
+          <div class="need-item reveal">
+            <span class="need-item__num">N3</span>
+            <div>
+              <p class="need-item__title">Group decision-making</p>
+              <p class="need-item__text">The tool should support ranking activities, not just one person's choices imposed on the group.</p>
+            </div>
+          </div>
+          <div class="need-item reveal">
+            <span class="need-item__num">N4</span>
+            <div>
+              <p class="need-item__title">Connection to other services</p>
+              <p class="need-item__text">Planning is incomplete without budgeting and logistics — the Mapper needs to connect to the rest of ExchangeGo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONAS -->
+        <h3 class="sub-heading reveal" style="margin-top:3rem">User Personas</h3>
+        <p class="body-text reveal">
+          Three distinct personas emerged from the research — each with a different planning style,
+          contribution preference, and set of pain points. The design accommodates all three rather
+          than optimising for just one.
+        </p>
+        <div class="research-img-grid research-img-grid--3 reveal">
+          <div class="research-img-card">
+            <img src="images/Persona1.jpg" alt="Persona 1 — Amy, the Master Planner" class="research-img" />
+            <p class="research-img-caption">Persona 01 — Amy · The Master Planner</p>
+          </div>
+          <div class="research-img-card">
+            <img src="images/Persona2.jpg" alt="Persona 2 — Rose, the Collaborative Explorer" class="research-img" />
+            <p class="research-img-caption">Persona 02 — Rose · The Collaborative Explorer</p>
+          </div>
+          <div class="research-img-card">
+            <img src="images/Persona3.jpg" alt="Persona 3 — Josh, Go With the Flow" class="research-img" />
+            <p class="research-img-caption">Persona 03 — Josh · Go With the Flow</p>
+          </div>
+        </div>
+
+        <!-- JOURNEY MAPS -->
+        <h3 class="sub-heading reveal" style="margin-top:3rem">User Journey Maps</h3>
+        <p class="body-text reveal">
+          Journey maps trace each persona through a realistic group trip scenario — from pre-trip
+          discovery to on-trip navigation — surfacing emotions, pain points, and design opportunities
+          at each phase.
+        </p>
+        <div class="research-img-stack reveal">
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/JourneyMap3.jpg" alt="Journey Map — Amy, the Master Planner" class="research-img" />
+            <p class="research-img-caption">Journey Map — Amy · Multi-day Vietnam trip: Pre-trip research → Map setup → Pinning → Group alignment → On-trip navigation</p>
+          </div>
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/JourneyMap1.jpg" alt="Journey Map — Josh, Go With the Flow" class="research-img" />
+            <p class="research-img-caption">Journey Map — Josh · Bangkok trip with 15+ friends: Minimal pre-trip → Joining the map → Passive browsing → On-trip deciding → In-moment nav</p>
+          </div>
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/JourneyMap2.jpg" alt="Journey Map — Rose, the Collaborative Explorer" class="research-img" />
+            <p class="research-img-caption">Journey Map — Rose · Vietnam & Taiwan with close friends: Casual discovery → Joining → Light contribution → Day-of decisions → Branch & regroup</p>
+          </div>
+        </div>
+
+        <!-- STORYBOARD -->
+        <h3 class="sub-heading reveal" style="margin-top:3rem">Service Storyboard</h3>
+        <p class="body-text reveal">
+          The ensemble storyboard follows Amy, Josh, and Rose through a complete group trip —
+          from fragmented pre-trip planning to real-time on-trip navigation — showing how the
+          Collaborative Itinerary Mapper resolves each persona's key pain point.
+        </p>
+        <div class="research-img-stack reveal">
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/StoryboardPart1.jpg" alt="Storyboard Part 1 — Pre-trip planning and setup" class="research-img" />
+            <p class="research-img-caption">Part 1 — Pre-trip planning & setup: Ideas lost across apps → Amy creates the trip map → Josh & Rose join instantly</p>
+          </div>
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/StoryBoardPart2.jpg" alt="Storyboard Part 2 — Itinerary building" class="research-img" />
+            <p class="research-img-caption">Part 2 — Itinerary building: Amy builds the full itinerary (map & schedule) → Rose contributes her spots via list view</p>
+          </div>
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/StoryBoardPart3.jpg" alt="Storyboard Part 3 — Group alignment and rating" class="research-img" />
+            <p class="research-img-caption">Part 3 — Group alignment & rating: Everyone rates & comments → group consensus emerges automatically via group score</p>
+          </div>
+          <div class="research-img-card research-img-card--wide">
+            <img src="images/StoryBoardPart4.jpg" alt="Storyboard Part 4 — On-trip navigation and regrouping" class="research-img" />
+            <p class="research-img-caption">Part 4 — On-trip navigation & regrouping: Josh opens optimised route → the group finds each other in real time via live locations</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3 · USER FLOWS & WIREFRAMES -->
+    <section class="section" id="wireframes">
+      <div class="section__inner">
+        <div class="section__num reveal">3</div>
+        <h2 class="section__heading reveal">User Tasks & Wireframes</h2>
+
+        <p class="body-text reveal">
+          Five core user tasks were identified from the research: viewing the itinerary,
+          editing itinerary via pins, ranking pins in the itinerary, exploring the map for pins and new locations,
+          and viewing friends, stays, and pin locations on the map.
+          Lo-fidelity wireframes for all five flows are shown below.
+        </p>
+
+        <!-- Lo-fi wireframes embedded -->
+        
+        <div>
+          <h3 class="sub-heading reveal">Low Fidelity Wireframes</h3>
+        </div>
+
+        <!-- Key screens (hi-fi screenshots) -->
+        <h3 class="sub-heading reveal" style="margin-top:3rem">Key Screens — Low Fidelity</h3>
+        <p class="body-text reveal">
+          Four key wireframe screens covering the core user tasks identified in research.
+        </p>
+
+        <div class="screens-grid">
+          <div class="screen-card reveal">
+            <div class="screen-card__img-wrap">
+              <img src="images/ListView Low-Fid.jpg" alt="Itinerary Viewing" class="screen-card__img" onerror="this.parentElement.classList.add('img--missing')" />
+            </div>
+            <p class="screen-card__title">Task 1 — Itinerary Viewing</p>
+            <p class="screen-card__caption">List and schedule views of the shared itinerary, sortable by ranking.</p>
+          </div>
+          <div class="screen-card reveal">
+            <div class="screen-card__img-wrap">
+              <img src="images/PinView Low-Fid.jpg" alt="Itinerary Editing" class="screen-card__img" onerror="this.parentElement.classList.add('img--missing')" />
+            </div>
+            <p class="screen-card__title">Task 2 — Itinerary Editing</p>
+            <p class="screen-card__caption">Edit existing pins or add new ones — search location, set details, assign to a day.</p>
+          </div>
+          <div class="screen-card reveal">
+            <div class="screen-card__img-wrap">
+              <img src="images/MapView Low-Fid.jpg" alt="Map View" class="screen-card__img" onerror="this.parentElement.classList.add('img--missing')" />
+            </div>
+            <p class="screen-card__title">Task 3 — Map View</p>
+            <p class="screen-card__caption">Collaborative map showing all group pins, stays, and nearby exploration.</p>
+          </div>
+          <div class="screen-card reveal">
+            <div class="screen-card__img-wrap">
+              <img src="images/ScheduleView Low-Fid.jpg" alt="Activity Detail View" class="screen-card__img" onerror="this.parentElement.classList.add('img--missing')" />
+            </div>
+            <p class="screen-card__title">Task 4 — Activity Detail</p>
+            <p class="screen-card__caption">View full details of a pinned activity — description, date, cost, link, and star rating.</p>
+          </div>
+        </div>
+      </div>
+
+    <div>
+      <span class="embed-bar__label">Claude-assisted Wireframes</span>
+          <iframe
+            class="embed-iframe embed-iframe--wireframes"
+            src="wireframes.html"
+            title="Lo-fidelity wireframes"
+            loading="lazy">
+          </iframe>
+    </div>
+    </section>
+
+    <!-- 4 · DESIGN RATIONALE -->
+    <section class="section section--alt" id="rationale">
+      <div class="section__inner">
+        <div class="section__num reveal">4</div>
+        <h2 class="section__heading reveal">Design Rationale</h2>
+
+        <p class="body-text reveal">
+          Every design decision in the Collaborative Itinerary Mapper traces back to a
+          specific research finding or design principle. The choices below explain the
+          <em>why</em> behind the key interactions.
+        </p>
+
+        <!-- ✏️ EDIT: update each principle to match your actual design decisions -->
+        <div class="rationale-list">
+
+          <div class="rationale-item reveal">
+            <div class="rationale-item__header">
+              <span class="rationale-item__principle">Principle — Versatile Itinerary Viewing</span>
+            </div>
+            <div class="rationale-item__body">
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Design decision</p>
+                <p class="rationale-item__text">Different users have very different preferences for itinerary building and viewing, so the design accommodates
+                  by having multiple different ways to view, access, and explore the itinerary.
+                </p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Research evidence</p>
+                <p class="rationale-item__text">The interviews showed a wide range of apps used for itineraries and varying itinerary complexities.</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Applied in</p>
+                <p class="rationale-item__text">Map view, List view, Schedule view</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rationale-item reveal">
+            <div class="rationale-item__header">
+              <span class="rationale-item__principle">Principle — Map-first, itinerary second</span>
+            </div>
+            <div class="rationale-item__body">
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Design decision</p>
+                <p class="rationale-item__text">The primary view is the collaborative map. The itinerary is built from map pins, not entered separately</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Research evidence</p>
+                <p class="rationale-item__text">Students explore destinations visually before committing. Starting with a map matches their mental model and reduces the blank-page problem.</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Applied in</p>
+                <p class="rationale-item__text">All screens have the map visible and easily accessible</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rationale-item reveal">
+            <div class="rationale-item__header">
+              <span class="rationale-item__principle">Principle — Group consensus over individual decision</span>
+            </div>
+            <div class="rationale-item__body">
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Design decision</p>
+                <p class="rationale-item__text">Pinned locations can be star-rated by group members</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Research evidence</p>
+                <p class="rationale-item__text">Users reported frustration when one person made decisions without consulting others. Rating makes group consensus explicit and low-friction.</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Applied in</p>
+                <p class="rationale-item__text">Itinerary view, Rank Tab</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rationale-item reveal">
+            <div class="rationale-item__header">
+              <span class="rationale-item__principle">Principle — Visualizing the Itinerary</span>
+            </div>
+            <div class="rationale-item__body">
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Design decision</p>
+                <p class="rationale-item__text">Make the itinerary visually appealing through pinning each activity on the map. Allowing for further itinerary exploration and interaction</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Research evidence</p>
+                <p class="rationale-item__text">Interviews showed people appreciate visuals to better conceptualize itineraries.</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Applied in</p>
+                <p class="rationale-item__text">Explore Map, View Pin on Map, View Stay on Map</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+                <div>
+          <h3 class="sub-heading reveal">AI Smart Feature Design Rationale</h3>
+        </div>
+        <div class="rationale-item__header">
+              <span class="rationale-item__principle">Principle — Visual Route Building and Optimization</span>
+            </div>
+            <div class="rationale-item__body">
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Design decision</p>
+                <p class="rationale-item__text">Implement a Smart AI Route Finder button to efficiently develop a route between activities based on schedule and closeness</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Research evidence</p>
+                <p class="rationale-item__text">Interviews showed it was often difficult to keep track of activities' distance between eachother, leading to unneccessary travel time.</p>
+              </div>
+              <div class="rationale-item__col">
+                <p class="rationale-item__label">Applied in</p>
+                <p class="rationale-item__text">Explore Map Views</p>
+              </div>
+            </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PART B: SERVICE INTEGRATION
+         ═══════════════════════════════════════ -->
+    <div class="part-divider">
+      <div class="part-divider__inner">
+        <span class="part-divider__label">Part B — Service Integration</span>
+      </div>
+    </div>
+
+    <!-- 5 · CROSS-SERVICE JOURNEYS -->
+    <section class="section" id="integration">
+      <div class="section__inner">
+        <div class="section__num reveal">5</div>
+        <h2 class="section__heading reveal">Cross-Service Journeys</h2>
+
+        <p class="body-text reveal">
+          The Collaborative Itinerary Mapper does not operate in isolation. Tt is one service
+          within the broader ExchangeGo super app. Below are the key cross-service relationships
+          and how the Mapper connects to each.
+        </p>
+
+        <!-- ✏️ EDIT: update these journeys to match your actual design -->
+        <div class="journey-list">
+
+          <div class="journey-item reveal">
+            <div class="journey-item__from">
+              <span class="journey-badge">Social Hub</span>
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none"><path d="M0 8h16M10 2l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="journey-badge journey-badge--self">Itinerary Mapper</span>
+            </div>
+            <p class="journey-item__desc">
+              When a group is formed in Social Hub, a corresponding map is automatically generated for the group —
+              no manual creation required. When users are exploring map locations, a share button allows the user 
+              to share the location in the messaging hub.
+            </p>
+          </div>
+
+          <div class="journey-item reveal">
+            <div class="journey-item__from">
+              <span class="journey-badge journey-badge--self">Itinerary Mapper</span>
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none"><path d="M0 8h16M10 2l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="journey-badge">Financial Manager</span>
+            </div>
+            <p class="journey-item__desc">
+              When a new pin is generated with the cost value filled out, the financial manager
+              budget will be automatically updated.
+            </p>
+          </div>
+
+          <div class="journey-item reveal">
+            <div class="journey-item__from">
+              <span class="journey-badge">Travel Logistics</span>
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none"><path d="M0 8h16M10 2l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="journey-badge journey-badge--self">Itinerary Mapper</span>
+            </div>
+            <p class="journey-item__desc">
+              Accommodation booked through Travel Logistics are pinned
+              automatically on the group's map, and their dates are used to seed
+              the day-by-day itinerary structure.
+            </p>
+          </div>
+
+          <div class="journey-item reveal">
+            <div class="journey-item__from">
+              <span class="journey-badge journey-badge--self">Itinerary Mapper</span>
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none"><path d="M0 8h16M10 2l6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="journey-badge">Safety and Logistics</span>
+            </div>
+            <p class="journey-item__desc">
+              Location Sharing preferences are handled in Safety and Logistics, and will
+              be reflected in the collaborative mapper. 
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · ENTRY & EXIT POINTS -->
+    <section class="section section--alt" id="entryexit">
+      <div class="section__inner">
+        <div class="section__num reveal">6</div>
+        <h2 class="section__heading reveal">Entry & Exit Points</h2>
+
+        <p class="body-text reveal">
+          The Mapper is designed to be entered at the moment a planning need arises.
+        </p>
+
+        <div class="two-col reveal">
+          <div class="entry-exit-card entry-exit-card--entry">
+            <p class="entry-exit-card__label">Entry points</p>
+            <!-- ✏️ EDIT: your actual entry points -->
+            <ul class="entry-exit-card__list">
+              <li><strong>Global nav tab</strong> — "Itinerary" tab in ExchangeGo's persistent bottom navigation</li>
+              <li><strong>Social Hub</strong> — "View" button in messaging chat redirects to itinerary</li>
+              <li><strong>Travel Logistics</strong> — A user can navigate to itinerary by tapping on accommodation's address</li>
+              <li><strong>Notification</strong> — Group member adds a pin → push notification → tap opens that pin in context</li>
+            </ul>
+          </div>
+          <div class="entry-exit-card entry-exit-card--exit">
+            <p class="entry-exit-card__label">Exit points</p>
+            <!-- ✏️ EDIT: your actual exit points -->
+            <ul class="entry-exit-card__list">
+              <li><strong>Global nav tab</strong> — Switch to any other ExchangeGo service; trip context persists</li>
+              <li><strong>Financial Manager prompt</strong> — "Log cost?" contextual banner exits to Finance tab</li>
+              <li><strong>Travel Logistics link</strong> — Tapping "view stay" on a pinned accommodation opens Travel Logistics booking detail</li>
+              <li><strong>Re-open App</strong> — App automatically opens to Social Messaging Hub</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout reveal">
+          <p class="callout__label">Key design decision — persistent context</p>
+          <!-- ✏️ EDIT -->
+          <p class="callout__text">
+            Trip context (group members, destination, dates, pinned locations) persists across
+            all ExchangeGo services. Exiting the Mapper never feels like leaving a separate app —
+            the data travels with the user through the shared app layer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · CONFLICTS & RESOLUTIONS -->
+    <section class="section" id="conflicts">
+      <div class="section__inner">
+        <div class="section__num reveal">7</div>
+        <h2 class="section__heading reveal">Conflicts Identified & Resolved</h2>
+
+        <p class="body-text reveal">
+          Designing within a team-built super app surfaces real conflicts — between services,
+          between design systems, and between user expectations. Below are the key conflicts
+          encountered and how they were resolved.
+        </p>
+
+        <!-- ✏️ EDIT: update with your actual conflicts and resolutions -->
+        <div class="conflict-list">
+
+          <div class="conflict-item reveal">
+            <div class="conflict-item__top">
+              <span class="conflict-tag conflict-tag--conflict">Conflict</span>
+              <p class="conflict-item__title">Overlapping group membership with Social Hub</p>
+            </div>
+            <div class="conflict-item__cols">
+              <div>
+                <p class="conflict-item__sublabel">Issue</p>
+                <p class="conflict-item__text">Both the Social Hub and the Itinerary Mapper need to access group member information.</p>
+              </div>
+              <div>
+                <p class="conflict-item__sublabel conflict-tag--resolved-label">Resolution</p>
+                <p class="conflict-item__text">Social Hub owns the group and keeps all group information. The Mapper reads from this list and automatically creates a map for each group.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="conflict-item reveal">
+            <div class="conflict-item__top">
+              <span class="conflict-tag conflict-tag--conflict">Conflict</span>
+              <p class="conflict-item__title">Duplicate data with Travel Logistics</p>
+            </div>
+            <div class="conflict-item__cols">
+              <div>
+                <p class="conflict-item__sublabel">Issue</p>
+                <p class="conflict-item__text">Travel Logistics stores itinerary information and the Mapper stores pinned activities — creating potential for duplicate information.</p>
+              </div>
+              <div>
+                <p class="conflict-item__sublabel conflict-tag--resolved-label">Resolution</p>
+                <p class="conflict-item__text">Travel Logistics specifically stores flight and stay data, which remains separate from day to day itinerary activities, however, the stay addresses will be automatically pinned in the map.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="conflict-item reveal">
+            <div class="conflict-item__top">
+              <span class="conflict-tag conflict-tag--conflict">Conflict</span>
+              <p class="conflict-item__title">Design system inconsistencies across services</p>
+            </div>
+            <div class="conflict-item__cols">
+              <div>
+                <p class="conflict-item__sublabel">Issue</p>
+                <p class="conflict-item__text">Different team members' services had diverging component styles, spacing, and interaction patterns during mid-project reviews.</p>
+              </div>
+              <div>
+                <p class="conflict-item__sublabel conflict-tag--resolved-label">Resolution</p>
+                <p class="conflict-item__text">The team aligned on a shared color scheme, components, and core elements (bottom nav, cards, buttons).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="conflict-item reveal">
+            <div class="conflict-item__top">
+              <span class="conflict-tag conflict-tag--conflict">Conflict</span>
+              <p class="conflict-item__title">Pin Ownership Controversy</p>
+            </div>
+            <div class="conflict-item__cols">
+              <div>
+                <p class="conflict-item__sublabel">Issue</p>
+                <p class="conflict-item__text">When two members edit the same activity or move the same pin, whose change takes precedence?</p>
+              </div>
+              <div>
+                <p class="conflict-item__sublabel conflict-tag--resolved-label">Resolution</p>
+                <p class="conflict-item__text">Resolved with clear pin ownership. Users can only edit their own pins, but can vote on anyone's.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PART C: PROTOTYPE & REFLECTION
+         ═══════════════════════════════════════ -->
+    <div class="part-divider">
+      <div class="part-divider__inner">
+        <span class="part-divider__label">Part C — Hi-Fi Prototype & Reflection</span>
+      </div>
+    </div>
+
+    <!-- 8 · HI-FI PROTOTYPE -->
+    <section class="section section--alt" id="prototype">
+      <div class="section__inner">
+        <div class="section__num reveal">8</div>
+        <h2 class="section__heading reveal">Hi-Fidelity Interactive Prototype</h2>
+
+        <!-- ✏️ EDIT: prototype description -->
+        <p class="body-text reveal">
+          The interactive prototype covers all core user flows - itinerary editing, collaborative map
+          pinning, day-by-day itinerary viewing, AI-powered route building, and map exploration.
+          Interactions reflect the final design decisions documented throughout this portfolio.
+        </p>
+
+        <div class="embed-wrap reveal">
+          <div class="embed-bar">
+            <span class="embed-dot r"></span>
+            <span class="embed-dot y"></span>
+            <span class="embed-dot g"></span>
+            <span class="embed-bar__label">figma.com · Individual Section — Collaborative Itinerary Mapper</span>
+          </div>
+          <!--
+            ✏️ To update the Figma prototype:
+            Share → Get embed code in Figma, replace the src URL below.
+          -->
+          <iframe
+            class="embed-iframe embed-iframe--figma"
+            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FUKnAxw1RO3xPtZkPlYGJlT%2FIndividual-Section%3Fnode-id%3D13-2399%26p%3Df%26t%3Dcg4v1rXC85pyPfSs-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1%26starting-point-node-id%3D13%253A1739"
+            allowfullscreen
+            title="Collaborative Itinerary Mapper Figma Prototype">
+          </iframe>
+        </div>
+
+        <a class="cta-link" href="https://www.figma.com/proto/UKnAxw1RO3xPtZkPlYGJlT/Individual-Section?node-id=13-2399&p=f&t=cg4v1rXC85pyPfSs-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=13%3A1739" target="_blank" rel="noopener">
+          Open in Figma
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <!-- HI-FI TASK SCREENSHOTS -->
+        <h3 class="sub-heading reveal" style="margin-top:3rem">Key Task Screens — High Fidelity</h3>
+        <p class="body-text reveal">
+          Five core tasks are covered in the high-fidelity prototype. Each screenshot below
+          shows the screens belonging to that task flow.
+        </p>
+
+        <div class="hifi-task-list">
+
+          <div class="hifi-task reveal">
+            <div class="hifi-task__header">
+              <span class="hifi-task__num">Task 1</span>
+              <p class="hifi-task__title">Viewing the Itinerary</p>
+            </div>
+            <p class="hifi-task__desc">List view, schedule view, and individual activity detail — sortable and filterable by day and rating.</p>
+            <div class="hifi-task__img-wrap">
+              <img src="images/Task1.jpg" alt="Task 1 — Viewing the Itinerary" class="hifi-task__img" />
+            </div>
+          </div>
+
+          <div class="hifi-task reveal">
+            <div class="hifi-task__header">
+              <span class="hifi-task__num">Task 2</span>
+              <p class="hifi-task__title">Editing the Itinerary</p>
+            </div>
+            <p class="hifi-task__desc">View your personal pins, edit an existing pin, and add a new pin — with location search, description, cost, date/time, and link fields.</p>
+            <div class="hifi-task__img-wrap">
+              <img src="images/Task2.jpg" alt="Task 2 — Editing the Itinerary" class="hifi-task__img" />
+            </div>
+          </div>
+
+          <div class="hifi-task reveal">
+            <div class="hifi-task__header">
+              <span class="hifi-task__num">Task 3</span>
+              <p class="hifi-task__title">Ranking the Itinerary</p>
+            </div>
+            <p class="hifi-task__desc">Star-rating individual pins and viewing the group's aggregated ranking list helps surface the most popular activities to the top.</p>
+            <div class="hifi-task__img-wrap">
+              <img src="images/Task3.jpg" alt="Task 3 — Ranking the Itinerary" class="hifi-task__img" />
+            </div>
+          </div>
+
+          <div class="hifi-task reveal">
+            <div class="hifi-task__header">
+              <span class="hifi-task__num">Task 4</span>
+              <p class="hifi-task__title">Exploring the Map</p>
+            </div>
+            <p class="hifi-task__desc">Search for a new location, tap a result to preview it on the map, and add it as a pin — or simply browse the full explore view.
+              Utilise the AI Smart Route Optimiser to see the most efficient, schedule-conscious route between activities. 
+            </p>
+            <div class="hifi-task__img-wrap">
+              <img src="images/Task4.jpg" alt="Task 4 — Exploring the Map" class="hifi-task__img" />
+            </div>
+          </div>
+
+          <div class="hifi-task reveal">
+            <div class="hifi-task__header">
+              <span class="hifi-task__num">Task 5</span>
+              <p class="hifi-task__title">Viewing Friends, Stays & Pins on Map</p>
+            </div>
+            <p class="hifi-task__desc">See all group pins, booked stays, and live friend locations on the map. Tap any to share with the group, or open directions in a preferred maps app.</p>
+            <div class="hifi-task__img-wrap">
+              <img src="images/Task5.jpg" alt="Task 5 — Viewing friends, stays, and pins on map" class="hifi-task__img" />
+            </div>
+          </div>
+
+          <a class="cta-link" href="https://www.figma.com/design/UKnAxw1RO3xPtZkPlYGJlT/Individual-Section?node-id=0-1&t=CbkZ7WbkrvCLgUAB-1" target="_blank" rel="noopener" style="margin-top:2rem">
+  Open full design file in Figma
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · REFLECTION -->
+    <section class="section" id="reflection">
+      <div class="section__inner">
+        <div class="section__num reveal">9</div>
+        <h2 class="section__heading reveal">Reflection</h2>
+
+        <div class="reflection-layout">
+          <div class="reflection-layout__main">
+
+            <!-- ✏️ EDIT: replace with your own reflection text throughout -->
+            <h3 class="sub-heading reveal" style="margin-top:0">Design Process</h3>
+            <p class="body-text reveal">
+              What worked well was grounding every design decision in user research rather than
+              assumptions. Conducting research before any sketching ensured that the feature
+              scope matched real behaviour. I found that I gained the most insights from my 
+              semi-conducted interviews.The map-first approach, for example, came directly from 
+              my interview questions regarding map usage and itinerary documentation.
+            </p>
+            <p class="body-text reveal">
+              What was challenging was narrowing scope under time constraints. The research surfaced
+              a wide range of pain points, and translating them into a focused set of
+              wireframeable flows required significant consolidation. Milestone feedback from tutors
+              was helpful in prioritising which interactions to prototype in depth.
+            </p>
+
+            <h3 class="sub-heading reveal">AI Usage</h3>
+            <!-- ✏️ EDIT: describe how you used AI tools (Figma AI, ChatGPT, etc.) -->
+            <p class="body-text reveal">
+              I used Claude AI from Anthropic to help generate journey maps, initial screen layout suggestions,
+              and explore visual directions for the color scheme. At each step, I evaluated the AI's output
+              against the user needs identified in research. AI was a starting point for exploration but
+              it was not used in overall design judgement, research, personas, or high-fidelity wireframe creation. 
+            </p>
+            <p class="body-text reveal">
+              I also used AI tools to help synthesise research notes into subtasks.
+              These tasks were verified against the raw data before being used to make decisions
+              on key user tasks.
+            </p>
+
+            <h3 class="sub-heading reveal">Decision-Making</h3>
+            <p class="body-text reveal">
+              The most significant decision was choosing a map-first architecture
+              over an itinerary-first one. An itinerary-first approach felt more familiar (like
+              Google Calendar), but research showed that students discover destinations visually
+              before they think sequentially. So, the map needed to be the primary canvas.
+            </p>
+            <p class="body-text reveal">
+              Another key decision was creating a rating system for activities. This allowed for 
+              differing degrees of contribution between group members. Research consistently showed 
+              that one "master planner" creates disagreements and unequal group engagement.The rating
+              system allows for effortless contribution to group itinerary decisions and promotes
+              engagement from everybody. 
+            </p>
+
+            <h3 class="sub-heading reveal">Trade-offs & Future Directions</h3>
+            <p class="body-text reveal">
+              The biggest trade-off was simplicity vs. depth in the itinerary view. A richer
+              timeline with time slots, durations, and travel time estimates could be more useful
+              for detailed trips, but could overwhelm some users. I resolved
+              this with progressive disclosure: the default view is a simple ordered list; time
+              details are opt-in.
+            </p>
+            <p class="body-text reveal">
+              Given more time, I would invest in deeper map exploration. I would have liked to explore
+              more with map prototyping and route creation. Ideally, this service would be a fully fledged
+              web mapping service, so it would be interesting to explore that direction in the future.
+            </p>
+          </div>
+
+          <div class="reflection-layout__aside reveal">
+            <div class="takeaways">
+              <p class="takeaways__label">Key takeaways</p>
+              <!-- ✏️ EDIT: your own takeaways -->
+              <ul class="takeaways__list">
+                <li>Designing for groups means designing for a variety of mental models and preferences</li>
+                <li>Map and list architecture matched user mental models best when combined</li>
+                <li>User Research is quintessential to understanding user needs and task flows</li>
+                <li>Super-app design requires negotiating tasks and seamless navigation across services</li>
+                <li>AI tools accelerate exploration but require design judgment to evaluate output</li>
+                <li>Progressive disclosure keeps complex features accessible without overwhelming users</li>
+              </ul>
+            </div>
+
+            <div class="links-card reveal">
+              <p class="links-card__label">Project links</p>
+              <a class="links-card__link" href="https://www.figma.com/proto/UKnAxw1RO3xPtZkPlYGJlT/Individual-Section?node-id=13-2399&p=f&t=cg4v1rXC85pyPfSs-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=13%3A1739" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Hi-fi Figma prototype
+              </a>
+              <a class="links-card__link" href="https://docs.google.com/document/d/1UxJl8z_XjRgE9ns8yZv6kt_iogSnRpcfO_eNCyS33ac/edit?usp=sharing" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                User research document
+              </a>
+              <a class="links-card__link" href="wireframes.html" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Lo-fi wireframes
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__name">Helaina-Rose Ball</p>
+          <p class="footer__sub">CS3240 Integrated Design Project · ExchangeGo · Collaborative Itinerary Mapper</p>
+        </div>
+        <span class="footer__brand">exchango</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
